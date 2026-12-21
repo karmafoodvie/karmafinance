@@ -11,7 +11,10 @@ import { createClient } from "@/lib/supabase/client";
 const NAV_GROUPS = [
   {
     title: "Übersicht",
-    items: [{ href: "/dashboard", label: "Dashboard" }],
+    items: [
+      { href: "/dashboard", label: "Dashboard" },
+      { href: "/wrapped", label: "Karma Wrapped" },
+    ],
   },
   {
     title: "Umsatz",
