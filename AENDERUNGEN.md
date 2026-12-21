@@ -109,3 +109,7 @@ Neue Tabellen (`supabase/migrations/20261221120000_wrapped_social_ops.sql`, nur 
 Grenzen: Supermetrics liefert im aktuellen Tarif nur Daten ab ca. 2 Wochen zurück
 (Stand 21.12.: ab 07.12.). Für Sep–Nov gibt es daher keine Social-Zahlen; Dezember ist
 ein Teilmonat (07.–20.12.). Pinterest und Search Console sind noch nicht befüllt.
+
+## 21.12.2026 – Karma Wrapped: Tageserkenntnisse
+- Neuer Block "📅 Tageserkenntnisse": Ø Umsatz je Wochentag und Standort (Mo–Fr), stärkster/schwächster Tag des Monats, Gerichte mit Mix-Effekt (Anteil am Tag vs. üblicher Anteil am Wochentag, Basis ab 07.09.2026).
+- Grundlage: Wochentag erklärt bei Börse/Laurenzerberg ca. 70–75 % der Tagesschwankung, Gerichte verschieben vor allem den Mix.
