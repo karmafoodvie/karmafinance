@@ -11,6 +11,8 @@ import { LocationBarChart } from "@/components/charts/LocationBarChart";
 const nf = new Intl.NumberFormat("de-AT", { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat("de-AT", { maximumFractionDigits: 1 });
 
+const WD = ["Mo", "Di", "Mi", "Do", "Fr"];
+
 function momPct(cur: number | null, prev: number | null): number | null {
   if (cur == null || prev == null || prev === 0) return null;
   return ((cur - prev) / prev) * 100;
@@ -153,6 +155,62 @@ export default async function WrappedPage({
           </div>
         </Card>
       </div>
+
+      {w.tage && w.tage.days.some((d) => d.avgByWd.some((v) => v != null)) && (
+        <>
+          <h2 className="font-heading text-sm mb-3">📅 Tageserkenntnisse</h2>
+          <Card className="mb-3">
+            <CardHeader title="Ø Umsatz je Wochentag" subtitle="Lunch-Locations, nur Tage mit Umsatz · grün = stärkster, orange = schwächster Tag" />
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-left text-xs text-ink/45">
+                    <th className="py-1 pr-3 font-medium">Standort</th>
+                    {WD.map((d) => (<th key={d} className="py-1 px-2 font-medium text-right">{d}</th>))}
+                    <th className="py-1 pl-3 font-medium text-right">schwächster / stärkster</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {w.tage.days.map((d) => (
+                    <tr key={d.code} className="border-t border-ink/10">
+                      <td className="py-1.5 pr-3">{d.label}</td>
+                      {d.avgByWd.map((v, i) => (
+                        <td
+                          key={i}
+                          className={`py-1.5 px-2 text-right tabular-nums ${i === d.bestWd ? "font-semibold text-emerald-700" : ""} ${i === d.worstWd ? "font-semibold text-orange" : ""}`}
+                        >
+                          {v != null ? formatEur(v) : "–"}
+                        </td>
+                      ))}
+                      <td className="py-1.5 pl-3 text-right tabular-nums">{formatShare(d.spread * 100)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[11px] text-ink/40 mt-3">Büro-Standorte (Börse, Laurenzerberg) hängen stark am Wochentag, Stadtplatz und Inkustraße sind gleichmäßiger. Ein niedriger Wert in der letzten Spalte heißt: großer Unterschied zwischen den Tagen.</p>
+          </Card>
+          <div className="grid lg:grid-cols-2 gap-4 mb-6">
+            <Card>
+              <CardHeader title="Stärkster / schwächster Tag" subtitle="Summe aller Lunch-Locations (Mo–Fr)" />
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div><p className="text-ink/45 text-xs">Stärkster Tag</p><p className="font-heading text-xl">{w.tage.bestDay?.label ?? "–"}</p><p className="text-xs text-ink/55">{formatEur(w.tage.bestDay?.revenue ?? null)}</p></div>
+                <div><p className="text-ink/45 text-xs">Schwächster Tag</p><p className="font-heading text-xl">{w.tage.worstDay?.label ?? "–"}</p><p className="text-xs text-ink/55">{formatEur(w.tage.worstDay?.revenue ?? null)}</p></div>
+              </div>
+            </Card>
+            <Card>
+              <CardHeader title="Gerichte: Mix-Effekt" subtitle="Anteil am Tag im Vergleich zum üblichen Anteil an diesem Wochentag (1,00 = normal)" />
+              {w.tage.dishTop.length ? (
+                <div className="text-sm space-y-1">
+                  {w.tage.dishTop.map((d) => (<p key={d.name}>▲ {d.name} <span className="tabular-nums text-ink/55">{d.idx.toFixed(2).replace(".", ",")}×</span></p>))}
+                  {w.tage.dishLow.map((d) => (<p key={d.name}>▼ {d.name} <span className="tabular-nums text-ink/55">{d.idx.toFixed(2).replace(".", ",")}×</span></p>))}
+                </div>
+              ) : <p className="text-sm text-ink/45">Zu wenige Gerichte-Daten in diesem Monat.</p>}
+              <p className="text-[11px] text-ink/40 mt-3">Gerichte verschieben vor allem die Verteilung (Mix), kaum den Tagesumsatz. Der Tag zählt mehr als das Gericht.</p>
+            </Card>
+          </div>
+        </>
+      )}
 
       <h2 className="font-heading text-sm mb-3">🏆 Top-Produkte</h2>
       <div className="grid lg:grid-cols-2 gap-4 mb-6">
