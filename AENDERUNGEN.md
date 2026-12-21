@@ -92,3 +92,20 @@ einer Zahl, die immer „–" zeigt, steht dort jetzt „Ø pro Monat".
   gar nicht. Das ist eine Frage an den Import, nicht an die App.
 - Die alte, im Menü nicht mehr verlinkte Seite `/erfassen/schrankerl` habe ich
   stehen lassen.
+
+## Karma Wrapped (21.12.2026)
+
+Neue Seite `/wrapped` (Navigation: Übersicht → Karma Wrapped): Monatsrückblick mit
+Gesamtumsatz und allen Strömen (jeweils gegen Vormonat, Gesamt auch gegen Vorjahr),
+Standorte, Too Good To Go, Top-Produkte (POS + Shopify), Betrieb (Ausverkauft/Rest/
+Gäste-Bewertung aus der Karma-App), Social Media und Ereignisse. Standard ist der
+letzte volle Monat; mit ← / → blättern.
+
+Neue Tabellen (`supabase/migrations/20261221120000_wrapped_social_ops.sql`, nur admin):
+- `social_monthly` (period_start, platform, metric, value, detail) – Instagram, TikTok,
+  Pinterest, Search Console. Befüllt aus Supermetrics.
+- `ops_monthly` (period_start, metric, value, detail) – Momentaufnahme aus der Karma-App.
+
+Grenzen: Supermetrics liefert im aktuellen Tarif nur Daten ab ca. 2 Wochen zurück
+(Stand 21.12.: ab 07.12.). Für Sep–Nov gibt es daher keine Social-Zahlen; Dezember ist
+ein Teilmonat (07.–20.12.). Pinterest und Search Console sind noch nicht befüllt.
